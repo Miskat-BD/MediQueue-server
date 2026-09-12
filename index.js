@@ -33,6 +33,7 @@ const JWKS = createRemoteJWKSet(
 // Middleware
 const verifyToken = async(req, res, next) => {
     const authHeader = req?.headers?.authorization
+    console.log(authHeader);
     const token = authHeader?.split(" ")[1]
     if (!authHeader) {
         return res.status(401).json({ message: "Unauthorized" })
@@ -45,8 +46,9 @@ const verifyToken = async(req, res, next) => {
         const { payload } = await jwtVerify(token, JWKS)
         console.log(payload);
         next()
-    } catch {
-        res.status(403).json({ message: "Forbidden" })
+    } catch(error) {
+        console.log(error);
+        return  res.status(403).json({ message: "Forbidden" })
     }
 
 }
