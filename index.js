@@ -42,6 +42,7 @@ const verifyToken = async(req, res, next) => {
         return res.status(401).json({ message: "Unauthorized" })
     }
     // console.log(token);
+    
     try {
         const { payload } = await jwtVerify(token, JWKS)
         console.log(payload);
